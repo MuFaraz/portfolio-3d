@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muhammad Faraz</title>
+<meta name="claude:search" content="Portfolio website of a full-stack software engineer. The visitor scrolls a camera through one dark 3D scene: the name standing as giant letters, a small machine that comes apart into the layers of a web stack, then five projects as lit words. Experience, training and contact links follow. Oxblood, bone and brass, low-key film lighting. Also called a personal site, developer portfolio or scrollytelling page.">
+<meta name="description" content="Muhammad Faraz, full-stack software engineer in Karachi. Next.js, NestJS, Laravel and React.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* One low-key set: oxblood dark, bone key light, crimson rim, brass fittings. */
+:root{color-scheme:dark;--bg:#0d0405;--field:#22080c;--ink:#f4e7dc;--soft:#c9b0a6;--rim:#ff5a63;--brass:#d9b27a;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,56px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--rim)}
+:focus-visible{outline:2px solid var(--rim);outline-offset:4px}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.gl #stage{opacity:1}
+main,footer{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;padding:88px var(--g) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.pin a{pointer-events:auto}
+.shade::before{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(#0d040500,#0d0405e0 75%);z-index:-1}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<style>
+.top{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px var(--g) 20px;background:linear-gradient(#0d0405d9,#0d040500)}
+.top a{text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.top nav{display:flex;gap:clamp(14px,3vw,32px)}
+@media(max-width:480px){.top>a{display:none}.top nav{width:100%;justify-content:space-between}}
+</style>
+<header class="top"><a href="#top">Muhammad Faraz</a>
+<nav aria-label="Sections"><a href="#stack">Stack</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<style>
+#top{height:130vh}
+#top h1{position:absolute;inset:16vh var(--g) auto;font-weight:900;font-size:min(22vw,34vh);line-height:.82;transition:opacity .8s}
+.gl #top h1{opacity:0}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+.lead p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:36ch}
+.lead div{display:flex;flex-wrap:wrap;gap:4px 24px}
+.lead a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+@media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section id="top"><div class="pin shade">
+<h1>Muhammad Faraz</h1>
+<div class="lead"><p>Full-stack software engineer in Karachi, building web products from first requirement to production.</p>
+<div><a href="mailto:muhammadfaraz991@gmail.com">Email me</a><a href="https://www.linkedin.com/in/muhammad-faraz-644135199">LinkedIn</a><a href="https://github.com/mfarazgt">GitHub</a></div></div>
+</div></section>
+
+<style>
+#about{height:170vh}
+#about .pin>div{max-width:560px}
+#about h2{margin-bottom:16px}
+#about p{color:var(--soft)}
+</style>
+<section id="about"><div class="pin shade"><div>
+<h2>Five years of shipping the whole thing</h2>
+<p>I work at Developer III level at Genetech Solutions, mostly in Next.js and NestJS, on a foundation of Laravel, PHP, React and Vue. I own projects end to end, mentor developers, and talk directly with the clients who use the result.</p>
+</div></div></section>
+
+<style>
+#stack{height:380vh}
+#stack .pin{overflow:clip;justify-content:flex-start}
+#stack h2{font-size:clamp(34px,4vw,48px)}@media(max-width:900px){#stack h2{max-width:5em}}
+#layers{list-style:none;margin:0;padding:0}
+#layers li{max-width:300px;margin-top:18px}
+#layers b{display:block;font:800 clamp(21px,2vw,27px)/1.1 "Big Shoulders Display",Impact,sans-serif}
+#layers span{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+#wires{position:absolute;inset:0;width:100%;height:100%;display:none}
+#wires path{fill:none;stroke:var(--brass);stroke-width:1}
+#wires circle{fill:var(--brass)}
+.gl #wires{display:block}
+.gl #layers li{position:absolute;margin:0;left:0;top:0;opacity:0;will-change:transform}
+@media(max-width:900px){#layers li{max-width:none}#layers span{font-size:14px}}
+</style>
+<section id="stack"><div class="pin">
+<h2>My stack, taken apart</h2>
+<svg id="wires" aria-hidden="true"></svg>
+<ul id="layers">
+<li><b>Interface</b><span>Next.js, React, Vue, Nuxt, Tailwind CSS</span></li>
+<li><b>AI features</b><span>Claude and Anthropic APIs, prompt engineering, MCP tools</span></li>
+<li><b>API</b><span>NestJS, Express, REST, authentication, payments</span></li>
+<li><b>Business logic</b><span>TypeScript, Node.js, Laravel, PHP, Python</span></li>
+<li><b>Data</b><span>MySQL, MongoDB, Microsoft SQL Server</span></li>
+<li><b>Delivery</b><span>Git, Jenkins CI/CD, code review, Agile</span></li>
+</ul></div></section>
+
+<style>
+.job{height:190vh}
+.job article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 48px;align-items:end;max-width:1240px}
+.job h3{font-size:clamp(30px,3.6vw,44px)}
+.job h3+p{color:var(--brass);font-weight:500;margin-top:6px}
+.job article>p{max-width:62ch}
+.job a{display:inline-flex;min-height:44px;align-items:center;font-weight:500}
+@media(max-width:700px){.job article{grid-template-columns:minmax(0,1fr)}.job article>p{font-size:16px}}
+</style>
+<div id="work">
+<h2 class="hide">Projects</h2>
+<section class="job"><div class="pin shade"><article><div><h3>OneID</h3><p>Community data platform</p><a href="https://oneid.world-federation.org">oneid.world-federation.org</a></div><p>Collects and manages community demographic, health and socioeconomic data at scale. Dynamic forms, family-tree relationships and role-based access sit on one REST API.</p></article></div></section>
+<section class="job"><div class="pin shade"><article><div><h3>Enrich Kids</h3><p>Next.js and NestJS</p><a href="https://enrichkid.ca">enrichkid.ca</a></div><p>Runs kids’ programs and activities. I implemented user management, program enrollment, payment processing, notifications and the admin dashboard.</p></article></div></section>
+<section class="job"><div class="pin shade"><article><div><h3>Edex Online</h3><p>Education store, UK, with Stripe</p><a href="https://edexonline.co.uk">edexonline.co.uk</a></div><p>An educational shop where parents keep oversight and teachers manage their students. A super admin controls every page through a fully dynamic CMS.</p></article></div></section>
+<section class="job"><div class="pin shade"><article><div><h3>Nutriwest</h3><p>Laravel and Blade</p><a href="https://nutriwest.com">nutriwest.com</a></div><p>Healthcare e-commerce for ordering medicines from distributors. I built the REST APIs, authentication flows and server-side logic.</p></article></div></section>
+<section class="job"><div class="pin shade"><article><div><h3>BiteReel</h3><p>Nuxt.js and Laravel</p><a href="https://bitereel.com">bitereel.com</a></div><p>A social app with posts, likes, comments, sharing and push notifications. I led the Nuxt.js front end and contributed to the Laravel API and authentication.</p></article></div></section>
+</div>
+
+<style>
+#experience{background:var(--field);padding:clamp(72px,10vw,128px) var(--g)}
+#experience>*{max-width:1240px;margin-inline:auto}
+#experience h2{margin-bottom:clamp(28px,4vw,56px)}
+.role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 48px;padding:26px 0;border-top:1px solid #f4e7dc2e}
+.role h3{font-size:clamp(25px,2.4vw,32px)}
+.role div p{color:var(--soft);font-size:16px}
+.role>p{max-width:66ch}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 48px;padding-top:clamp(56px,7vw,96px)}
+.two h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:16px!important}
+.two ul{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:48px}
+.two li{padding:5px 0;break-inside:avoid}
+.two p+p,.note{color:var(--soft)}
+@media(max-width:700px){.role,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience">
+<h2>Experience</h2>
+<div class="role"><div><h3>Software Developer III</h3><p>Genetech Solutions, Karachi</p><p>Nov 2024 to present</p></div><p>Promoted for consistent delivery and technical leadership. I own Next.js and NestJS applications from requirements to production, refine CI/CD pipelines with DevOps so fewer deployments fail, mentor junior developers through reviews and pairing, and prototype AI-assisted features with the Claude API.</p></div>
+<div class="role"><div><h3>Software Developer II</h3><p>Genetech Solutions, Karachi</p><p>Sep 2023 to Sep 2024</p></div><p>Built and optimized Next.js components, integrated payment gateways and social media APIs, led requirements gathering, wrote technical specifications, managed client relationships and resolved production incidents.</p></div>
+<div class="role"><div><h3>Software Developer I</h3><p>Genetech Solutions, Karachi</p><p>Jan 2023 to Sep 2023</p></div><p>Led the BiteReel front end in Nuxt.js, designed authenticated REST APIs in Laravel, and customized WooCommerce and WordPress for client stores.</p></div>
+<div class="role"><div><h3>Junior Software Developer</h3><p>Genetech Solutions, Karachi</p><p>Apr 2021 to Dec 2022</p></div><p>Built and maintained multiple production websites, working with clients, project managers and designers from specification to finished front end.</p></div>
+<div class="role"><div><h3>PHP and Laravel Developer</h3><p>MS Global Inc, Karachi</p><p>Dec 2020 to Mar 2021</p></div><p>Maintained and extended Laravel applications and kept back-end systems stable through updates.</p></div>
+<div class="role"><div><h3>Web Developer Intern</h3><p>Increase Rev, Karachi</p><p>Apr 2020 to Sep 2020</p></div><p>Helped develop and maintain web applications alongside senior developers.</p></div>
+<div class="two">
+<div><h2>Education</h2><p>BS Computer Science</p><p>Bahria University, Karachi Campus, 2017 to 2021</p></div>
+<div><h2>Anthropic Academy certificates</h2><ul><li>AI Fluency: Framework &amp; Foundations</li><li>AI Capabilities and Limitations</li><li>Claude 101</li><li>Claude Platform 101</li><li>Claude Code 101</li><li>Claude Code in Action</li><li>Introduction to Claude Cowork</li></ul><p class="note">All completed July 2026</p></div>
+</div>
+</section>
+</main>
+
+<style>
+#contact{height:100vh;height:100svh;min-height:600px;padding:96px var(--g) 28px;display:flex;flex-direction:column;justify-content:space-between}
+#contact::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0405cc,#0d040500 70%);z-index:-1}
+#contact h2{font-size:clamp(40px,6vw,72px);max-width:9em}
+#contact p{margin-top:16px;max-width:42ch}
+#contact .mail{display:inline-block;margin-top:22px;font-size:clamp(18px,2.2vw,26px);font-weight:500;overflow-wrap:anywhere;padding:8px 0}
+#contact button{font:500 16px "Schibsted Grotesk",sans-serif;color:var(--bg);background:var(--ink);border:0;min-height:44px;padding:0 20px;border-radius:3px;cursor:pointer;display:block;margin-top:10px}
+#contact button:hover{background:var(--rim)}
+#contact nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+#contact nav a{min-height:44px;display:inline-flex;align-items:center}
+</style>
+<footer id="contact">
+<div><h2>Have something to build?</h2>
+<p>I’m based in Karachi, and open to remote work or relocating to Islamabad or Lahore.</p>
+<a class="mail" href="mailto:muhammadfaraz991@gmail.com">muhammadfaraz991@gmail.com</a>
+<button id="copy" type="button">Copy email address</button></div>
+<nav aria-label="Profiles"><a href="https://www.linkedin.com/in/muhammad-faraz-644135199">LinkedIn</a><a href="https://github.com/mfarazgt">GitHub</a><a href="#top">Back to the top</a></nav>
+</footer>
+
+<script>
+{const b=document.getElementById('copy');b.addEventListener('click',()=>{const say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy email address',2200)};try{navigator.clipboard.writeText('muhammadfaraz991@gmail.com').then(()=>say('Email address copied'),()=>say('Select the address above to copy'))}catch{say('Select the address above to copy')}})}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+try{(()=>{
+// Letter outlines (Big Shoulders Display Black, SIL OFL) for the extruded type.
+const GLYPHS={"A":[956,"M20 0 242 1600H714L936 0H628L594 334H362L328 0ZM390 598H566L530 952L506 1336H450L426 952Z"],"B":[945,"M80 0V1600H450Q674 1600 777 1510Q880 1419 880 1210Q880 1182 880 1156Q880 1130 878 1104Q871 995 829 930Q787 866 698 836V788Q790 758 833 692Q876 627 880 514Q882 481 882 453Q882 425 880 390Q871 182 772 91Q674 0 450 0ZM380 264H450Q513 264 546 298Q580 331 580 394Q580 421 580 447Q580 473 580 500Q580 599 550 640Q519 682 450 682H380ZM380 946H450Q513 946 546 990Q580 1033 580 1112Q580 1141 580 1170Q580 1198 580 1226Q580 1279 546 1308Q513 1336 450 1336H380Z"],"C":[980,"M495 -20Q269 -20 174 73Q78 166 73 382Q72 465 71 574Q70 683 70 800Q70 918 71 1028Q72 1137 73 1222Q76 1405 176 1512Q275 1620 495 1620Q711 1620 808 1528Q905 1435 911 1220Q912 1187 912 1148Q912 1110 911 1072Q910 1033 909 1000H609Q610 1037 611 1088Q612 1138 612 1188Q612 1239 611 1276Q610 1324 580 1350Q549 1376 495 1376Q438 1376 406 1350Q375 1324 373 1276Q369 1171 368 1049Q366 927 366 800Q366 673 368 552Q369 430 373 326Q375 277 406 250Q438 224 495 224Q554 224 586 250Q618 277 619 326Q620 362 620 412Q621 463 620 514Q620 564 619 600H919Q921 552 921 491Q921 430 919 382Q913 166 814 73Q716 -20 495 -20Z"],"D":[990,"M80 0V1600H486Q711 1600 812 1504Q912 1409 916 1190Q919 1051 920 926Q921 801 920 676Q919 551 916 412Q912 192 812 96Q711 0 486 0ZM380 264H486Q549 264 582 293Q615 322 616 376Q619 483 620 589Q622 695 622 801Q622 907 620 1014Q619 1120 616 1226Q615 1279 582 1308Q549 1336 486 1336H380Z"],"E":[816,"M80 0V1600H772V1336H380V946H752V682H380V264H772V0Z"],"F":[812,"M80 0V1600H772V1336H380V946H752V682H380V0Z"],"H":[970,"M80 0V1600H380V946H590V1600H890V0H590V682H380V0Z"],"I":[460,"M80 0V1600H380V0Z"],"K":[993,"M80 0V1600H400L396 1212L342 854H396L492 1212L636 1600H964L698 942L976 0H672L498 610L386 368V0Z"],"L":[804,"M80 0V1600H380V264H774V0Z"],"M":[1490,"M80 0V1600H562L694 994L720 264H772L796 994L930 1600H1410V0H1110V492L1168 1336H1114L1030 472L906 0H584L462 472L376 1336H324L380 492V0Z"],"N":[1086,"M80 0V1600H514L634 1090L744 264H796L740 914L716 1600H1006V0H550L430 524L348 1338H292L344 614L370 0Z"],"O":[993,"M496 -20Q276 -20 178 73Q79 166 74 382Q72 480 71 586Q70 692 70 801Q70 910 71 1016Q72 1122 74 1220Q79 1435 178 1528Q276 1620 496 1620Q717 1620 813 1528Q909 1435 916 1220Q920 1120 922 1014Q924 908 924 800Q924 691 922 586Q920 480 916 382Q909 166 813 73Q717 -20 496 -20ZM496 224Q555 224 585 250Q615 277 616 326Q621 428 623 550Q625 672 625 801Q625 930 623 1052Q621 1174 616 1276Q615 1324 584 1350Q553 1376 496 1376Q439 1376 408 1350Q376 1324 374 1276Q370 1174 368 1052Q365 930 365 801Q365 672 368 550Q370 428 374 326Q376 277 408 250Q439 224 496 224Z"],"R":[954,"M80 0V1600H466Q690 1600 790 1510Q889 1419 896 1210Q898 1154 898 1112Q899 1070 898 1028Q898 986 896 930Q892 800 852 717Q813 634 730 590L918 0H600L448 540H380V0ZM380 804H466Q529 804 561 833Q593 862 596 914Q599 963 600 1016Q601 1070 600 1124Q599 1177 596 1226Q593 1279 561 1308Q529 1336 466 1336H380Z"],"S":[948,"M475 -20Q255 -20 162 73Q68 166 59 382Q58 414 58 452Q58 491 60 530Q62 568 67 600H349Q345 527 344 456Q343 385 349 326Q354 277 384 250Q415 224 475 224Q534 224 562 250Q589 277 595 326Q599 360 600 394Q602 427 600 460Q599 494 595 528Q591 570 569 604Q547 638 499 650L335 692Q231 719 170 770Q109 820 82 895Q54 970 51 1070Q50 1114 50 1148Q50 1183 51 1220Q57 1363 100 1451Q142 1539 233 1580Q324 1620 475 1620Q688 1620 784 1528Q880 1435 889 1220Q891 1177 890 1115Q888 1053 885 1000H597Q600 1069 601 1138Q602 1207 599 1276Q598 1324 564 1350Q531 1376 475 1376Q415 1376 386 1350Q357 1324 351 1276Q345 1225 345 1173Q345 1121 351 1070Q356 1030 379 997Q402 964 453 952L595 918Q707 891 772 838Q836 786 864 708Q893 631 897 528Q898 505 898 480Q898 455 897 430Q896 405 895 382Q886 166 792 73Q697 -20 475 -20Z"],"T":[838,"M269 0V1336H12V1600H826V1336H569V0Z"],"U":[974,"M488 -20Q263 -20 166 73Q69 166 66 382Q62 684 62 992Q62 1299 66 1600H366Q362 1399 362 1181Q361 963 362 745Q364 527 366 326Q366 277 398 250Q430 224 488 224Q547 224 578 250Q608 277 608 326Q610 527 612 745Q613 963 612 1181Q612 1399 608 1600H908Q913 1299 913 992Q913 684 908 382Q905 166 808 73Q712 -20 488 -20Z"],"W":[1600,"M186 0 34 1600H336L388 868L418 264H472L468 868L608 1590H992L1132 868L1128 264H1182L1212 868L1264 1600H1566L1414 0H924L850 446L826 1336H774L750 446L676 0Z"],"X":[942,"M23 0 273 832 29 1600H323L427 1226L453 952H493L519 1226L619 1600H913L681 822L919 0H625L519 394L493 688H453L427 394L317 0Z"],"Z":[836,"M35 0V250L481 1336H59V1600H801V1344L335 264H771V0Z"]};
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),D=Math.PI/180,$=s=>document.querySelector(s);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const canvas=$('#stage'),small=Math.min(innerWidth,innerHeight)<600;
+const R=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+if(!R.capabilities.isWebGL2)throw 0;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene();S.background=new T.Color('#0d0405');S.fog=new T.FogExp2('#0d0405',.04);
+const cam=new T.PerspectiveCamera(32,1,.3,200);
+
+/* ---------- reflections: a dark studio with two strip lights ---------- */
+{const e=new T.Scene(),box=(c,k,p,s)=>{const m=new T.Mesh(new T.BoxGeometry(...s),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(...p);e.add(m)};
+box('#1a080a',.35,[0,0,0],[40,40,40]);box('#ffe6cf',13,[-9,9,3],[1.2,7,12]);box('#ff2f45',1.8,[12,3,-9],[1,9,5]);box('#ffe6cf',3,[2,14,0],[9,.5,2]);
+const g=new T.PMREMGenerator(R);S.environment=g.fromScene(e,.03).texture}
+
+const mat=(color,rough,metal,env=1,x={})=>new T.MeshStandardMaterial({color,roughness:rough,metalness:metal,envMapIntensity:env,...x});
+const M={bone:mat('#e9dccd',.62,0,.12),side:mat('#6e3a34',.6,.05,.15),dark:mat('#3a2b2c',.36,.85,.9),steel:mat('#cfc4bd',.28,1,.9),brass:mat('#d6a765',.26,1,1),board:mat('#6d1119',.5,.1,.35),chip:mat('#120c0d',.35,.2,.7),
+glow:new T.MeshBasicMaterial({color:new T.Color('#ff4552').multiplyScalar(3.2)}),warm:new T.MeshBasicMaterial({color:new T.Color('#ffc98f').multiplyScalar(3.4)})};
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+
+/* ---------- type in the scene ---------- */
+const glyphShapes=ch=>{const p=new T.ShapePath(),n=[];
+for(const[,c,a]of GLYPHS[ch][1].matchAll(/([A-Z])([^A-Z]*)/g)){const v=(a.match(/-?\d+/g)||[]).map(Number);
+if(c==='M')p.moveTo(n[0]=v[0],n[1]=v[1]);
+if(c==='M'||c==='L')for(let i=c==='M'?2:0;i<v.length;i+=2){p.lineTo(v[i],v[i+1]);n[0]=v[i];n[1]=v[i+1]}
+else if(c==='H')for(const q of v){n[0]=q;p.lineTo(...n)}
+else if(c==='V')for(const q of v){n[1]=q;p.lineTo(...n)}
+else if(c==='Q')for(let i=0;i<v.length;i+=4){p.quadraticCurveTo(...v.slice(i,i+4));n[0]=v[i+2];n[1]=v[i+3]}
+else if(c==='C')for(let i=0;i<v.length;i+=6){p.bezierCurveTo(...v.slice(i,i+6));n[0]=v[i+4];n[1]=v[i+5]}}
+return p.toShapes()};
+const word=(text,width,depth)=>{const g=new T.Group();let x=0;const inner=new T.Group();g.add(inner);
+for(const c of text){if(c===' '){x+=260;continue}
+const geo=new T.ExtrudeGeometry(glyphShapes(c),{depth:depth*300,bevelEnabled:true,bevelSize:5,bevelThickness:8,bevelSegments:2,curveSegments:8});
+const m=new T.Mesh(geo,[M.bone,M.side]);m.castShadow=m.receiveShadow=true;m.position.x=x;inner.add(m);x+=GLYPHS[c][0]+14}
+const b=new T.Box3().setFromObject(inner),k=width/(b.max.x-b.min.x);inner.scale.setScalar(k);inner.position.set(-(b.min.x+b.max.x)/2*k,-b.min.y*k,-b.max.z*k);
+g.userData.h=(b.max.y-b.min.y)*k;return g};
+const wall=new T.Group(),low=word('FARAZ',10,.9),high=word('MUHAMMAD',10,.9);
+high.position.y=low.userData.h+.16;wall.add(low,high);S.add(wall);
+const wallH=high.position.y+high.userData.h;
+const names=['ONEID','ENRICH KIDS','EDEX ONLINE','NUTRIWEST','BITEREEL'],words=names.map(n=>{const w=word(n,8,.7);w.rotation.y=90*D;S.add(w);return w});
+
+/* ---------- floor ---------- */
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#999';x.fillRect(0,0,256,256);
+for(let i=0;i<2600;i++){const v=110+Math.random()*110|0;x.fillStyle=`rgba(${v},${v},${v},.35)`;x.beginPath();x.arc(Math.random()*256,Math.random()*256,Math.random()*5,0,7);x.fill()}
+const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(70,70);
+const f=new T.Mesh(new T.PlaneGeometry(600,600),mat('#4a2a2a',.62,.15,.12,{roughnessMap:t,bumpMap:t,bumpScale:.6}));f.rotation.x=-90*D;f.receiveShadow=true;S.add(f)}
+
+/* ---------- the machine, six layers ---------- */
+const slab=(w,d,h,r=.14)=>{const a=w/2-.03,b=d/2-.03,s=new T.Shape();s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+const g=new T.ExtrudeGeometry(s,{depth:h-.06,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:8});g.rotateX(-90*D);g.translate(0,.03,0);return g};
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r,h,s=48)=>new T.CylinderGeometry(r,r,h,s);
+const machine=new T.Group();machine.position.set(2.7,0,6);S.add(machine);
+const L=[],W=2.5,layer=(y,h)=>{const g=new T.Group();g.userData={y,h};machine.add(g);L.push(g);return g};
+// top to bottom, same order as the list in the page
+{const g=layer(2.42,.2);add(g,slab(W,W,.16),M.dark);
+const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#1c0a0c';x.fillRect(0,0,512,512);
+const r=(q,a,b,w,h)=>{x.fillStyle=q;x.beginPath();x.roundRect(a,b,w,h,7);x.fill()};
+r('#4a1a1f',24,24,464,40);['#ff5a63','#ffc98f','#f4e7dc'].forEach((q,i)=>{x.fillStyle=q;x.beginPath();x.arc(48+i*24,44,7,0,7);x.fill()});r('#2c0f12',130,33,300,22);
+r('#f4e7dc',24,92,250,34);r('#f4e7dc',24,138,180,34);r('#8a6a62',24,192,220,10);r('#8a6a62',24,212,190,10);r('#ff5a63',24,244,112,36);r('#d9b27a',300,92,188,188);r('#7a3a2c',324,190,140,66);
+for(let i=0;i<3;i++){r('#4a1a1f',24+i*158,310,148,172);r('#c9b0a6',40+i*158,430,90,10);r('#8a6a62',40+i*158,450,60,8);r(['#ff5a63','#f4e7dc','#d9b27a'][i],40+i*158,328,116,84)}
+const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+const s=add(g,box(W-.26,.03,W-.26),mat('#111',.18,0,.6,{emissive:'#fff',emissiveMap:t,emissiveIntensity:.75}),0,.165,0);s.rotation.y=90*D;s.castShadow=false}
+{const g=layer(1.98,.42);add(g,slab(W,W,.12),M.steel);add(g,cyl(.78,.1),M.dark,0,.16,0);
+for(let i=0;i<3;i++){const t=add(g,new T.TorusGeometry(.62-i*.13,.045,14,60),M.brass,0,.22+i*.055,0);t.rotation.x=90*D}
+add(g,new T.SphereGeometry(.2,32,20),M.glow,0,.26,0).castShadow=false;
+for(let i=0;i<12;i++){const a=i*30*D,m=add(g,box(.34,.07,.05),M.brass,Math.cos(a)*.96,.15,-Math.sin(a)*.96);m.rotation.y=a}}
+{const g=layer(1.6,.36);add(g,slab(W,W,.1),M.board);
+add(g,box(.78,.1,.78),M.chip,-.1,.15,.1);add(g,box(.5,.03,.5),M.steel,-.1,.21,.1);
+[[.75,.6,.5,.26],[.75,.2,.5,.26],[.75,-.2,.5,.26],[-.85,-.75,.3,.5],[-.4,-.8,.3,.4],[.7,-.8,.6,.36]].forEach(([x,z,w,d])=>add(g,box(w,.09,d),M.chip,x,.14,z));
+for(let i=0;i<9;i++){add(g,box(.2,.012,.018),M.brass,.42,.108,.5-i*.1);add(g,box(.018,.012,.28),M.brass,-.45+i*.09,.108,.66)}
+for(let i=0;i<14;i++)add(g,box(.07,.16,.12),M.brass,-.85+i*.13,.14,1.05);
+[[-1,.2],[-1,0],[-1,.4]].forEach(p=>add(g,cyl(.08,.2,20),M.steel,p[0],.2,p[1]))}
+{const g=layer(1.06,.5);add(g,slab(W,W,.12),M.dark);for(let i=0;i<15;i++)add(g,box(.055,.36,W-.5),M.steel,-.98+i*.14,.3,0);
+for(const z of[-.6,.6]){const p=add(g,cyl(.045,2.2,16),M.brass,0,.3,z);p.rotation.z=90*D}}
+{const g=layer(.5,.52);add(g,slab(W,W,.1),M.steel);for(const x of[-.56,.56])for(const z of[-.56,.56]){for(let i=0;i<3;i++)add(g,cyl(.46,.1),i===1?M.brass:M.dark,x,.16+i*.13,z);add(g,cyl(.05,.05,16),M.warm,x,.475,z).castShadow=false}}
+{const g=layer(.06,.42);add(g,slab(W+.06,W+.06,.4,.2),M.dark);
+for(let i=0;i<4;i++){add(g,box(.03,.16,.26),M.chip,W/2+.03,.2,-.75+i*.36);add(g,box(.03,.03,.05),i%2?M.warm:M.glow,W/2+.035,.33,-.75+i*.36)}
+for(let i=0;i<5;i++)add(g,box(.03,.22,.035),M.chip,W/2+.03,.2,.72+i*.09);
+for(let i=0;i<12;i++)add(g,box(.08,.2,.03),M.chip,-.9+i*.16,.2,W/2+.03);
+for(const x of[-.95,.95])for(const z of[-.95,.95])add(g,cyl(.13,.08,24),M.brass,x,-.02,z)}
+const rods=[];for(const x of[-1.1,1.1])for(const z of[-1.1,1.1]){const g=cyl(.028,1,14);g.translate(0,.5,0);rods.push(add(machine,g,M.brass,x,.2,z))}
+let GAP=.92,machineTop=0;const explode=e=>{L.forEach((g,i)=>g.position.y=g.userData.y+(5-i)*GAP*e);rods.forEach(r=>r.scale.y=2.35+5*GAP*e)};
+
+/* ---------- dust that turns into bokeh ---------- */
+const N=small?60:110,seeds=Array.from({length:N},()=>[Math.random()*26,Math.random()*9,Math.random()*26,Math.random()*6]),dustGeo=new T.BufferGeometry();dustGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));
+
+/* ---------- lights that follow the subject ---------- */
+const key=new T.SpotLight('#ffe3c8',1,0,.5,.85,2);key.castShadow=true;key.shadow.mapSize.setScalar(small?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=5;key.shadow.camera.near=2;key.shadow.camera.far=40;
+const rim=new T.SpotLight('#ff2438',1,0,.7,1,2);S.add(key,key.target,rim,rim.target,new T.HemisphereLight('#5a2a2c','#120405',.35));
+
+/* ---------- camera stations, tied to sections ---------- */
+// t subject, w/h size to frame, az/el view angle, f focus point, ap aperture, sx/sy screen shift, x explode, k key power, lz key side angle, ld key distance
+let st=[],vw=1,vh=1,wide=true;
+const C=(o)=>({sx:0,sy:0,ap:1,x:0,k:1,la:-52,le:36,ld:13,cone:.5,r:1,...o});
+const layout=()=>{
+vw=innerWidth;vh=innerHeight;wide=vw>900;GAP=vw/vh<.75?1.35:.92;machineTop=2.6+5*GAP;cam.aspect=vw/vh;const a=cam.aspect,tan=Math.tan(cam.fov/2*D);
+const fit=(w,h)=>Math.max(h/2/tan,w/2/tan/a);
+const mp=machine.position,at=(y,x=0)=>V(mp.x+x,y,mp.z),wd=fit(9.2,wide?6:6.4),gap=Math.max(15,wd*1.2);
+words.forEach((w,i)=>w.position.set(mp.x-6-gap*(i+1),0,mp.z+(i%2?6:-6)));
+const y=(s,p)=>{const e=$(s);return e.getBoundingClientRect().top+scrollY+p*(e.offsetHeight-vh)};
+const mid=V(0,wallH/2,0),tall=machineTop+.5;
+st=[
+[y('#top',0),C({t:mid,d:fit(10.8,wide?wallH*1.6:wallH*1.5),az:-19,el:3,sy:wide?.09:.14,f:V(0,3,0),ap:1.1,k:1.25,la:-50,ld:15,cone:.46})],
+[y('#about',.1),C({t:at(1.3),d:fit(5.6,5.4),az:38,el:15,k:1.5,sx:wide?-.17:0,sy:wide?.02:.17,f:at(1.4,.6),ap:1.5,la:-34,le:40,ld:10,cone:.34})],
+[y('#about',1),C({t:at(1.3),d:fit(5.2,5),az:58,el:20,k:1.5,sx:wide?-.17:0,sy:wide?.02:.17,f:at(1.4,.6),ap:1.5,la:-34,le:40,ld:10,cone:.34})],
+[y('#stack',.42),C({t:at(tall/2-.1),d:fit(wide?6:7.4,tall*(wide?1.16:1.3)),az:66,el:13,sx:wide?0:.24,sy:wide?0:-.045,f:at(3.6,.7),ap:.55,x:1,la:-40,le:30,ld:15,k:1.5,cone:.36})],
+[y('#stack',1),C({t:at(tall/2-.1),d:fit(wide?6:7.4,tall*(wide?1.16:1.3)),az:84,el:11,sx:wide?0:.24,sy:wide?0:-.045,f:at(3.6,.7),ap:.55,x:1,la:-40,le:30,ld:15,k:1.5,cone:.36})]];
+words.forEach((w,i)=>{const s=i%2?1:-1,t=w.position.clone().setY(w.userData.h/2),e=document.querySelectorAll('.job')[i],top=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight-vh;
+const o={t,f:w.position.clone().setY(1),el:5,sy:wide?.12:.12,ap:1.25,x:1,la:s*50,le:34,ld:13,cone:.4,k:1.15,d:wd};
+st.push([top+h*.0,C({...o,az:90-s*17})],[top+h*.95,C({...o,az:90-s*5,d:wd*.94})])});
+const end=y('#contact',1);
+const close=C({t:at(1.25),d:fit(wide?6:5.4,wide?4.6:7),az:24,el:12,k:1.5,sx:wide?-.2:0,sy:wide?.02:-.2,f:at(1.4,.4),ap:1.6,la:-34,le:40,ld:10,cone:.34});
+st.push([y('#experience',0)+vh*.5,close],[end,{...close,az:33}]);
+// portrait puts the camera further back, so thin the haze to match
+st.forEach(s=>s[1].fog=.42/Math.max(12,s[1].d));
+R.setPixelRatio(ratio);R.setSize(vw,vh,false);const p=R.getDrawingBufferSize(new T.Vector2());rt.setSize(p.x,p.y);post.uniforms.px.value.set(1/p.x,1/p.y);post.uniforms.H.value=p.y};
+
+/* ---------- depth of field and film finish ---------- */
+let ratio=Math.min(devicePixelRatio||1,small?1.5:1.6);
+const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});rt.depthTexture=new T.DepthTexture(4,4,T.UnsignedIntType);
+const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,defines:{TAPS:small?44:72},uniforms:{c:{value:rt.texture},z:{value:rt.depthTexture},px:{value:new T.Vector2()},H:{value:1},near:{value:cam.near},far:{value:cam.far},focus:{value:10},ap:{value:1},time:{value:0}},
+vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`varying vec2 u;uniform sampler2D c,z;uniform vec2 px;uniform float H,near,far,focus,ap,time;
+float dist(vec2 p){float d=texture2D(z,p).r;return near*far/(far-d*(far-near));}
+float coc(float d){return clamp(abs(1.-focus/d)*ap*.03,0.,.024)*H;}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){float cd=dist(u),cs=coc(cd),mx=.024*H,rot=hash(gl_FragCoord.xy)*.6;
+vec3 s=min(texture2D(c,u).rgb,vec3(9.));float n=1.;
+for(int i=1;i<=TAPS;i++){float r=sqrt(float(i)/float(TAPS))*mx,a=float(i)*2.39996+rot;vec2 p=u+vec2(cos(a),sin(a))*r*px;
+float d=dist(p),k=coc(d);if(d>cd)k=min(k,cs*2.);vec3 q=min(texture2D(c,p).rgb,vec3(9.));
+s+=mix(s/n,q,smoothstep(r-1.2,r+1.2,k));n+=1.;}
+s/=n;vec2 v=(u-.5);s*=1.-dot(v,v)*.85;s=aces(s*1.05);
+s=mix(s*12.92,1.055*pow(max(s,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,s));
+s+=(hash(gl_FragCoord.xy+fract(time)*91.)-.5)*.028;gl_FragColor=vec4(s,1.);}`});
+const fs=new T.Scene(),fc=new T.OrthographicCamera(-1,1,1,-1,0,1);{const q=new T.Mesh(new T.PlaneGeometry(2,2),post);q.frustumCulled=false;fs.add(q)}
+
+// dust drawn as discs sized by the same lens, hidden behind anything nearer
+const dustMat=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,uniforms:post.uniforms,
+vertexShader:`uniform float H,focus,ap;varying float d,s;void main(){vec4 p=modelViewMatrix*vec4(position,1.);d=-p.z;s=max(H*.0022,2.*clamp(abs(1.-focus/d)*ap*.03,0.,.024)*H);gl_PointSize=s;gl_Position=projectionMatrix*p;}`,
+fragmentShader:`uniform sampler2D z;uniform vec2 px;uniform float H,near,far;varying float d,s;void main(){float q=texture2D(z,gl_FragCoord.xy*px).r;if(near*far/(far-q*(far-near))<d)discard;
+float r=length(gl_PointCoord-.5)*2.,e=2.5/s;float a=(1.-smoothstep(1.-e,1.,r))*mix(.7,1.,r*r)*clamp(H*.0042/s,.07,.6)*smoothstep(1.5,4.,d)*exp(-d*.045);gl_FragColor=vec4(vec3(1.,.78,.6)*a,1.);}`});
+const ds=new T.Scene(),dp=new T.Points(dustGeo,dustMat);dp.frustumCulled=false;ds.add(dp);
+
+/* ---------- labels for the exploded view ---------- */
+const lis=[...document.querySelectorAll('#layers li')],wires=$('#wires');wires.innerHTML=lis.map(()=>'<path/><circle r="3"/>').join('');
+const paths=wires.querySelectorAll('path'),dots=wires.querySelectorAll('circle'),pin=$('#stack .pin');
+const label=e=>{const o=Math.max(0,Math.min(1,(e-.72)/.25));wires.style.opacity=o;if(!o&&lis[0].style.opacity==='0')return;const top=pin.getBoundingClientRect().top;
+lis.forEach((li,i)=>{li.style.opacity=o;li.style.visibility=o?'visible':'hidden';if(!o)return;
+const left=wide&&i%2,sg=left?-1:1,right=V(1,0,0).applyQuaternion(cam.quaternion),p=V(0,L[i].userData.h*.45,0).add(L[i].position).add(machine.position).addScaledVector(right,sg*1.42).project(cam);
+const x=(p.x*.5+.5)*vw,y=(-p.y*.5+.5)*vh-top,g=wide?Math.min(120,vw*.07):18,w=wide?Math.min(300,vw*.24):Math.max(120,vw-x-g-26);
+li.style.width=w+'px';li.style.textAlign=left?'right':'left';const lx=left?x-g-w-10:x+g+10,h=li.offsetHeight;
+li.style.transform=`translate(${lx}px,${y-(wide?17:h/2)}px)`;paths[i].setAttribute('d',`M${x} ${y}h${sg*g}`);dots[i].setAttribute('cx',x);dots[i].setAttribute('cy',y)})};
+
+/* ---------- scroll drives the camera ---------- */
+const mix=(a,b,t)=>a+(b-a)*t,cur={},dir=(az,el)=>V(Math.sin(az*D)*Math.cos(el*D),Math.sin(el*D),Math.cos(az*D)*Math.cos(el*D));
+const pose=y=>{let i=0;while(i<st.length-2&&y>st[i+1][0])i++;const[a,A]=st[i],[b,B]=st[i+1];let t=Math.max(0,Math.min(1,(y-a)/Math.max(1,b-a)));
+t=calm?Math.round(t):t*t*(3-2*t);for(const k in A)cur[k]=A[k].isVector3?A[k].clone().lerp(B[k],t):mix(A[k],B[k],t);
+return cur};
+const wrap=(v,n)=>((v%n)+n)%n;
+let sy=scrollY,last=0,slow=0,count=0;
+const exp=$('#experience');
+const draw=now=>{requestAnimationFrame(draw);
+const dt=Math.min(.1,(now-last)/1000||.016);const raw=now-last;last=now;
+sy=calm?scrollY:mix(sy,scrollY,1-Math.exp(-dt*7));if(Math.abs(sy-scrollY)<.3)sy=scrollY;if(Math.abs(sy-scrollY)>vh*5)sy=scrollY;
+const r=exp.getBoundingClientRect();if(document.hidden||(r.top<=0&&r.bottom>=vh)){sy=scrollY;return}
+const c=pose(sy),time=calm?0:now/1000,v=dir(c.az+Math.sin(time*.21)*.7,c.el+Math.sin(time*.17)*.35);
+explode(c.x);
+cam.position.copy(c.t).addScaledVector(v,c.d);cam.position.y=Math.max(.35,cam.position.y);cam.lookAt(c.t);cam.setViewOffset(vw,vh,c.sx*vw,c.sy*vh,vw,vh);cam.updateMatrixWorld();
+S.fog.density=c.fog;
+key.position.copy(c.t).addScaledVector(dir(c.az+c.la,c.le),c.ld);key.target.position.copy(c.t);key.angle=c.cone;key.intensity=1000*c.k*(c.ld/13)**2;
+rim.position.copy(c.t).addScaledVector(dir(c.az+138,15),11);rim.target.position.copy(c.t);rim.intensity=250;
+words.forEach((w,i)=>w.visible=cam.position.x-w.position.x>2&&cam.position.x-w.position.x<c.d*3.2);
+wall.visible=cam.position.x<14||c.az<62;
+seeds.forEach(([a,b,g,o],i)=>{const q=c.t;dustGeo.attributes.position.setXYZ(i,q.x-13+wrap(a+time*.05-q.x,26),.2+wrap(b+Math.sin(time*.2+o)*.4+time*.04,9),q.z-13+wrap(g-q.z,26))});dustGeo.attributes.position.needsUpdate=true;
+const f=V(0,0,0).copy(c.f).applyMatrix4(cam.matrixWorldInverse);
+Object.assign(post.uniforms.focus,{value:-f.z});post.uniforms.ap.value=c.ap;post.uniforms.time.value=calm?0:time%10;
+R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(fs,fc);R.autoClear=false;R.render(ds,cam);R.autoClear=true;label(c.x*(cam.position.x-machine.position.x<c.d*1.05+2&&sy<st[5][0]-vh*.55?1:0));
+// drop resolution if the device can't keep up
+if(raw<200){slow+=raw;if(++count===40){if(slow/40>30&&ratio>.7){ratio*=.82;layout()}slow=count=0}}
+if(!document.documentElement.classList.contains('gl'))document.documentElement.classList.add('gl')};
+layout();addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>90)layout()});
+document.fonts?.ready.then(layout);addEventListener('load',layout);
+canvas.addEventListener('webglcontextlost',()=>document.documentElement.classList.remove('gl'));
+requestAnimationFrame(draw);
+})()}catch(e){console.warn('3D scene unavailable, showing the plain page',e)}
+</script>
+</body>
+</html>
